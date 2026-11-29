@@ -57,6 +57,7 @@ class MyHandler(NoCacheHandler):
                 print("Error:", e.read().decode("utf-8"))
                 print("Request URL:", url)
                 self.send_error(e.code)
+                return
 
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -91,8 +92,8 @@ class MyHandler(NoCacheHandler):
             super().do_GET()
 
 
-server = ThreadingHTTPServer(("127.0.0.1", 8080), MyHandler)
+port = int(os.getenv("PORT", 8080))
+server = ThreadingHTTPServer(("0.0.0.0", port), MyHandler)
 
-
-print("Development server running at http://127.0.0.1:8080")
+print(f"Server running on port {port}")
 server.serve_forever()
