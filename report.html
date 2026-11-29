@@ -17,7 +17,6 @@
             <header>
                 <div class="title-and-navbar">
                     <h1 class="title-main">Chess Opening Statistics</h1>
-
                     <nav>
                         <a class="nav-link" href="https://github.com/bolinchen-dylan/chess-opening-statistics">Github Link</a>
                     </nav>
@@ -45,8 +44,36 @@
                     </div>
                 </div>
                 <div class="analyze-side">
-                    <div class="elo-adjusting-bar"></div>
-                    <div class="analyze-box"></div>
+                    <div class="elo-speed-selector">
+                        <select class="elo-selector">
+                            <option value="master-game" selected>All Master Games</option>
+                            <option value="	0,1000,1200,1400,1600,1800,2000,2200,2500">All Lichess Rated Games</option>
+                            <option value="0">0-999 Rating</option>
+                            <option value="1000">1000-1199 Rating</option>
+                            <option value="1200">1200-1399 Rating</option>
+                            <option value="1400">1400-1599 Rating</option>
+                            <option value="1600">1600-1799 Rating</option>
+                            <option value="1800">1800-1999 Rating</option>
+                            <option value="2000">2000-2199 Rating</option>
+                            <option value="2200">2200–2499 Rating</option>
+                            <option value="2500">2500+ Rating</option>
+                        </select>
+                    <select class="speed-selector">
+                        <option value="all" selected>All Speeds</option>
+                        <option value="ultraBullet">UltraBullet</option>
+                        <option value="bullet">Bullet</option>
+                        <option value="blitz">Blitz</option>
+                        <option value="rapid">Rapid</option>
+                        <option value="classical">Classical</option>
+                    </select>
+                    </div>
+                    <div class="analyze-box">
+                        <div class="perf-and-freq">
+                            <div class="performance-box"></div>
+                            <div class="frequency-box"></div>
+                        </div>
+                        <div class="popular-variation-box"></div>
+                    </div>
                 </div>
                 </div>
             </div>

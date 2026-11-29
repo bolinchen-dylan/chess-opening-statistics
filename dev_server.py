@@ -1,10 +1,14 @@
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs, urlencode
+import os
+from dotenv import load_dotenv
 
-LICHESS_MASTERGAME_URL = "https://explorer.lichess.ovh/masters?"
-LICHESS_PLAYERGAME_URL = "https://explorer.lichess.ovh/player?"
-LICHESS_ONLINEGAME_URL = "https://explorer.lichess.ovh/lichess?"
+load_dotenv()
+LICHESS_TOKEN = os.getenv("LICHESS_TOKEN")
+
+LICHESS_MASTERGAME_URL = "https://explorer.lichess.org/masters?"
+LICHESS_ONLINEGAME_URL = "https://explorer.lichess.org/lichess?"
 
 WIKIBOOK_URL = "https://en.wikibooks.org/w/api.php?"
 
@@ -20,22 +24,39 @@ class MyHandler(NoCacheHandler):
         parsed = urlparse(self.path)
         if parsed.path == "/api/opening":
             params = parse_qs(parsed.query)
-            openingMoves = params.get("play", [""])[0]
             print("opening requested in the server!")
 
-            query = urlencode({"play": openingMoves})
-            url = LICHESS_MASTERGAME_URL + query
+            print("1. Original path:", self.path)
+            db = params.pop("db", ["0"])[0]
+            print("2. Remaining params:", params)
+            query = urlencode(params, doseq=True)
+            print("3. Encoded query:", query)
 
+            if(db == "1"):
+                url = LICHESS_ONLINEGAME_URL + query
+            else:
+                url = LICHESS_MASTERGAME_URL + query
+            
             request = urllib.request.Request(
                 url,
                 headers={
                     "User-Agent": "ChessOpeningStatistics/1.0",
-                    "Accept": "application/json"
+                    "Accept": "application/json",
+                    "Authorization": f"Bearer {LICHESS_TOKEN}"
                 }
             )
 
-            with urllib.request.urlopen(request, timeout=10) as response:
-                lichess_data = response.read()
+            print(url)
+            
+            try:
+                with urllib.request.urlopen(request, timeout=10) as response:
+                    lichess_data = response.read()
+
+            except urllib.error.HTTPError as e:
+                print("Status:", e.code)
+                print("Error:", e.read().decode("utf-8"))
+                print("Request URL:", url)
+                self.send_error(e.code)
 
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
