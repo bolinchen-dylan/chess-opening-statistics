@@ -5,11 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Chess Opening Statistics</title>
         <link rel="stylesheet" href="report.css">
+        <link rel="stylesheet" href="theme.css">
         <script type="module" src="report.js" defer></script>
         <script
             type="module"
             src="https://unpkg.com/chessboard-element?module">
         </script>
+            <script src="https://unpkg.com/lucide@0.456.0"></script>
     </head>
 
     <body>
@@ -18,23 +20,32 @@
                 <div class="title-and-navbar">
                     <h1 class="title-main">Chess Opening Statistics</h1>
                     <nav>
-                        <a class="nav-link" href="https://github.com/bolinchen-dylan/chess-opening-statistics">Github Link</a>
+                        <a class="nav-link" href="https://github.com/bolinchen-dylan/chess-opening-statistics">
+                            <i data-lucide="github"></i>
+                            Github
+                        </a>
                     </nav>
                 </div>
 
                 <div class="search-div">
-                    <input class="opening-search-input">
-                    <button class="opening-search-button">Search</button>
-
-                    <div class="suggestions"></div>
+                    <input class="opening-search-input" placeholder="Search openings...">
+                    <button class="opening-search-button">
+                        <i data-lucide="search"></i>
+                    </button>
+                    <div class="suggestions suggestion-style">
+                    </div>
                 </div>
             </header>
 
-            <div class="display-main">
+            <script>
+                lucide.createIcons();
+            </script>
+
+            <div class="display-main main-style">
                 <h2 class="curr-opening-title"></h2>
                 <div class="report-main">
                     <div class="opening-intro-box">
-                    <div class="wording-and-board">
+                    <div class="wording-and-board data-style">
                         <div class="chess-board-report">
                             <chess-board position="start" hide-notation></chess-board>
                         </div>
@@ -44,8 +55,8 @@
                     </div>
                 </div>
                 <div class="analyze-side">
-                    <div class="elo-speed-selector">
-                        <select class="elo-selector">
+                    <div class="elo-speed-selector infobox-style">
+                        <select class="elo-selector data-style">
                             <option value="master-game" selected>All Master Games</option>
                             <option value="	0,1000,1200,1400,1600,1800,2000,2200,2500">All Lichess Rated Games</option>
                             <option value="0">0-999 Rating</option>
@@ -58,21 +69,50 @@
                             <option value="2200">2200–2499 Rating</option>
                             <option value="2500">2500+ Rating</option>
                         </select>
-                    <select class="speed-selector">
-                        <option value="all" selected>All Speeds</option>
-                        <option value="ultraBullet">UltraBullet</option>
-                        <option value="bullet">Bullet</option>
-                        <option value="blitz">Blitz</option>
-                        <option value="rapid">Rapid</option>
-                        <option value="classical">Classical</option>
-                    </select>
+                        <select class="speed-selector data-style">
+                            <option value="all" selected>All Speeds</option>
+                            <option value="ultraBullet">UltraBullet</option>
+                            <option value="bullet">Bullet</option>
+                            <option value="blitz">Blitz</option>
+                            <option value="rapid">Rapid</option>
+                            <option value="classical">Classical</option>
+                        </select>
                     </div>
                     <div class="analyze-box">
-                        <div class="perf-and-freq">
-                            <div class="performance-box"></div>
-                            <div class="frequency-box"></div>
+                        <div class="perf-and-freq infobox-style">
+                            <div class="performance-box data-style">
+                                <div class="perf-subtitle-text">Performance</div>
+                                <div class="total-games"></div>
+                                <div class="total-games-subtitle-text">Total games</div>
+                                <div class="result-bar"></div>
+                            </div>
+                            <div class="frequency-box data-style">
+                                <div class="frequency-title">Frequency</div>
+                                <svg class="svg">
+                                    <circle id="background-arc" cx="50" cy="50" r="40" fill="none" 
+                                        stroke="#eae4da" stroke-width="8"/>
+                                    <circle id="dashed-arc" cx="50" cy="50" r="40" fill="none"
+                                        stroke="#805d42" stroke-width="8"
+                                        pathLength="100" stroke-dasharray="9.1 100"
+                                        stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                    <text id="diagram-text" x="50" y="50" text-anchor="middle"
+                                        dominant-baseline="central" font-size="20">
+                                        9.1%
+                                    </text>
+                                </svg>
+                                <div class="frequency-text"></div>
+                            </div>
                         </div>
-                        <div class="popular-variation-box"></div>
+                        <div class="pop-var-panel data-style">
+                            <div class="pop-var-title">Popular Variations</div>
+                            <div class="pop-var-subtitle">
+                                <div>#</div>
+                                <div>Variation</div>
+                                <div>Move</div>
+                                <div>Frequency</div>
+                            </div>
+                            <div class="popular-variation-box"></div>
+                        </div>
                     </div>
                 </div>
                 </div>

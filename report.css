@@ -1,33 +1,30 @@
-/* ===== 1. 页面 Page ===== */
+* {
+    box-sizing: border-box;
+}
 
+/* ===== 1. 页面 Page ===== */
+/* The overall style config of the webpage. */
 body{
     font-family: "Times New Roman", Times, serif;
     width:100%;
     height:100%;
     margin:0;
     overflow:hidden;
+    background-color: var(--color-bg);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--border-radius);
 }
+
+/* The overall size config of the webpage. */
 .page{
     width: min(100vw, calc(100vh * 16 / 9));
     aspect-ratio: 16 / 9;
 }
 
+
+
 /* ===== 2. 头版 Header ===== */
-.search-div{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:1px;
-    width:30%;
-    height:40%;
-}
-.title-and-navbar{
-    display:flex;
-    align-items:center;
-    width:60%;
-    height:80%;
-    gap:40px;
-}
+/* The whole top row. */
 header{
     display:flex;
     align-items:center;
@@ -36,49 +33,113 @@ header{
     width:96%;
     margin:0 2% 1% 2%;
 }
-h1{
-    white-space:nowrap;
-    width:50%;
-    font-size:4vh;
-}
-nav{
-    display:flex;
-    align-items:center;
-    width:40%;
-    height:100%;
-    gap:30px;
-}
-.nav-link{
-    font-size:3vh;
-}
-input{
-    width:80%;
-    height:100%;
-    font-family: inherit;
-}
-button{
-    width:20%;
-    height:100%;
-    font-size:2.5vh;
-    font-family: inherit;
-}
-.search-div{
-    position:relative;
-}
-.suggestions{
-    display:none;
-}
-.suggestions.is-open{
-    display:block;
-    position:absolute;
-    top:100%;
-    left:0;
-    width:100%;
-    background-color:aqua;
-    border:1px solid black;
-    z-index:10;
-}
+    /* Within the "header", the title and the hyperlink. */
+    .title-and-navbar{
+        display:flex;
+        align-items:center;
+        width:60%;
+        height:80%;
+        gap:10px;
+    }
+        /* Within the "title-and-navbar", the title display. */
+        h1{
+            white-space:nowrap;
+            width:50%;
+            font-size:4vh;
+        }
 
+        /* Within the "title-and-navbar", the navigation box. */
+        nav{
+            display:flex;
+            align-items:center;
+            width:40%;
+            height:100%;
+            gap:30px;
+        }
+            /* Within the "nav", the hyperlink size config. */
+            .nav-link{
+                color:var(--color-accent);
+                text-decoration:none;
+                font-size:3vh;
+            }
+            .nav-link:hover{
+                text-decoration:underline;
+            }
+
+    /* Within the "header", the box containing the input and search button. */
+    .search-div{
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        gap:1px;
+        width:30%;
+        height:43%;
+        position:relative;
+    }
+        .search-div input{
+            background-color:var(--color-surface);
+            color:var(--color-text);
+            border:var(--border-width) solid var(--color-border);
+            border-radius:var(--border-radius);
+            padding:0 10px;
+        }
+
+        .search-div button{
+            background-color:var(--color-accent);
+            color:var(--color-surface);
+            border:none;
+            border-radius:var(--border-radius);
+            cursor:pointer;
+        }
+        /* Within the "search-div", the input box. */
+        input{
+            width:90%;
+            height:100%;
+            font-family: inherit;
+        }
+            /* The style of suggestions. */
+            .suggestion-style{
+                box-sizing: border-box;
+                background-color: var(--color-surface-alt);
+                color: var(--color-text);
+                border: 1px solid var(--color-border);
+                border-radius: 4px;
+                padding:7px;
+            }
+            /* Within the "search-div", the search suggestions. */
+            .suggestions{
+                display:none;
+            }
+            /* The search suggestions when they are visible. */
+            .suggestions.is-open{
+                display:block;
+                position:absolute;
+                top:100%;
+                left:0;
+                width:100%;
+                z-index:10;
+            }
+        /* Within the "search-div", the search button. */
+        button{
+            width:10%;
+            height:100%;
+            font-size:2.5vh;
+            font-family: inherit;
+        }
+
+
+
+/* ===== 3. 主内容 Main ===== */
+/* The style of display-main. */
+.main-style{
+    box-sizing: border-box;
+    background-color: var(--color-surface-alt);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding:7px;
+}
+/* The biggest box containing 3.1 opening title and 3.2 report main. */
 .display-main{
     display:flex;
     flex-direction:column;
@@ -89,97 +150,233 @@ button{
     gap:10px;
     margin:0 2% 2% 2%;
     gap:1%;
-    border:solid;
 }
-.curr-opening-title{
-    align-items:center;
-    width:100%;
-    height:8%;
-    margin:0 0 0% 0;
-    font-size:3.5vh;
-    border:1px solid orange;
-}
-.report-main{
-    display:flex;
-    height:92%;
-    width:100%;
-}
-.opening-intro-box{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    height:100%;
-    width:45%;
-    border:1px solid blue;
-}
-.analyze-side{
-    display:flex;
-    flex-direction:column;
-    height:100%;
-    width:55%;
-    border:1px solid blue;
-}
-.wording-and-board{
-    display:flow-root;
-    overflow-y:auto;
-    width:100%;
-    height:100%;
-    border:1px solid aquamarine;
-}
-.chess-board-report{
-    float:left;
-    align-items:end;
-    justify-content:left;
-    width:40%;
-    aspect-ratio:1/1;
-    border:1px solid greenyellow;
-}
-.chess-board-report chess-board{
-    display:block;
-    width:100%;
-    height:100%;
-}
-.intro-text{
-    line-height:1.6;
-}
-.elo-speed-selector{
-    display:flex;
-    width:80%;
-    height:8%;
-    margin:2% auto 1% 0;
-    gap:1%;
-    border:1px solid mediumaquamarine;
-}
-.analyze-box{
-    display:flex;
-    flex-direction:column;
-    width:100%;
-    height:89%;
-    border:1px solid red;
-}
-.perf-and-freq{
-    display:flex;
-    height:28%;
-    width:100%;
-    border:3px solid silver;
-    margin-bottom:1%;
-}
-.performance-box{
-    display:flex;
-    flex:1;
-    border:3px solid lightgreen;
-    margin-right:1%;
-}
-.frequency-box{
-    height:1;
-    aspect-ratio:1/1;
-    border:3px solid brown;
-}
-.popular-variation-box{
-    display:flex;
-    flex-direction:column;
-    height:70%;
-    width:1;
-    border:3px solid purple;
-}
+    /* Within the "display-main", the style of all info-box. */
+    .infobox-style{
+        box-sizing: border-box;
+        background-color: var(--color-surface);
+        color: var(--color-text);
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        padding:7px;
+    }
+    /* Within the "display-main", the current opening title. */
+    .curr-opening-title{
+        align-items:center;
+        width:100%;
+        height:8%;
+        margin:0 0 0% 0;
+        font-size:3.5vh;
+    }
+
+    /* Within the "display-main", the main report area: pening introduction, opening analysis. */
+    .report-main{
+        display:flex;
+        height:92%;
+        width:100%;
+    }
+        /* Within the "report-main", the opening introduction area. */
+        .opening-intro-box{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
+            height:100%;
+            width:45%;
+        }
+            /* Within the "opening-intro-box", the chessboard
+               and the introduction text. */
+            .wording-and-board{
+                display:flow-root;
+                overflow-y:auto;
+                width:100%;
+                height:100%;
+            }
+                /* Within the "wording-and-board", the chessboard box. */
+                .chess-board-report{
+                    float:left;
+                    align-items:end;
+                    justify-content:left;
+                    width:40%;
+                    aspect-ratio:1/1;
+                }
+                    /* Within the "chess-board-report", the style of chessboard. */
+                    chess-board::part(board){
+                        border: var(--border-width) solid var(--color-border);
+                        border-radius: var(--border-radius);
+                    }
+                    /* Within the "chess-board-report", the actual chessboard implementation. */
+                    .chess-board-report chess-board{
+                        display:block;
+                        width:100%;
+                        height:100%;
+                    }
+
+                /* Within the "wording-and-board", the opening introduction text. */
+                .intro-text{
+                    line-height:1.6;
+                }
+
+        /* Within the "report-main", the opening analysis area: data selectors, analysis results. */
+        .analyze-side{
+            display:flex;
+            flex-direction:column;
+            height:100%;
+            width:55%;
+        }
+            /* Within the "analyze-side", the Elo and speed selectors. */
+            .elo-speed-selector{
+                display:flex;
+                width:100%;
+                height:8%;
+                margin:0 auto 1% 0;
+                gap:1%;
+            }
+            /* Within the "analyze-side", the analysis results: performance and frequency, popular variations. */
+            .analyze-box{
+                display:flex;
+                flex-direction:column;
+                width:100%;
+                height:93%;
+            }
+                /* Within the "analyze-box", the performance and frequency area. */
+                .perf-and-freq{
+                    display:flex;
+                    height:fit-content;
+                    width:100%;
+                    margin-bottom:1%;
+                }   
+                    /* Within the "perf-and-freq", the opening performance box. */
+                    .performance-box{
+                        display:flex;
+                        flex-direction:column;
+                        justify-content:center;
+                        flex:1;
+                        margin-right:1%;
+                        gap:8px;
+                    }   
+                        .data-style{
+                            box-sizing: border-box;
+                            background-color: var(--color-chart-track);
+                            color: var(--color-text);
+                            border: 1px solid var(--color-border);
+                            border-radius: 4px;
+                            padding:7px;
+                        }
+                        /* The subtitle of the performance box. */
+                        .perf-subtitle-text{
+                            align-self:flex-start;
+                            font-size:2vh;
+                            color:var(--color-accent);
+                        }
+                        /* The total games text in the performance box. */
+                        .total-games{
+                            font-size:4vh;
+                            font-weight:bold;
+                        }
+                        /* The "Total games" subtitle in the performance box. */
+                        .total-games-subtitle-text{
+                            font-size:1.5vh;
+                            color:var(--color-accent);
+                        }
+                        /* The result bar in the performance box. */
+                        .result-bar{
+                            width:100%;   
+                        }
+                        /* The default result bar. */
+                        .result-bar{
+                            display: flex;
+                            height: 25px;
+                            border-radius: 6px;
+                            overflow: hidden;
+                        }
+                        /* The default result bar element. */
+                        .result-segment{
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                        }
+                        /* Default colors*/
+                        .white-win{
+                            background-color: #EDE8DF;
+                            color: #302a24;
+                        }
+                        .draw{
+                            background-color: #B5AA9A;
+                            color: #302a24;
+                        }
+                        .black-win{
+                            background-color: #403a32;
+                            color: white;
+                        }
+                    /* Within the "perf-and-freq", the opening frequency box. */
+                    .frequency-box{
+                        display:flex;
+                        flex-direction:column;
+                        justify-content:center;
+                        align-items:center;
+                        height:100%;
+                        aspect-ratio:1/1.4;
+                        gap:2px;
+                    }   
+                        /* The frequency title. */
+                        .frequency-title{
+                            font-size:2vh;
+                            color:var(--color-accent);
+                        }
+                        /* The svg diagram for the frequency. */
+                        .svg{
+                            width:12vh;
+                            aspect-ratio:1/1;
+                        }
+                        /* The frequency text. */
+                        .frequency-text{
+                            flex:auto;
+                        }
+                /* The panel of popular variation box. */
+                .pop-var-panel{
+                    display:flex;
+                    flex-direction:column;
+                    flex:1;
+                    gap:8px;
+                }
+                    .pop-var-title{
+                        height:fit-content;
+                        font-size:4vh;
+                        font-weight:bold;
+                    }
+                    .pop-var-subtitle{
+                        height:fit-content;
+                        display:grid;
+                        grid-template-columns: 0.3fr 4fr 1fr 2fr;
+                        gap:2px;
+                        font-size:2.5vh;
+                    }
+                    /* Within the "analyze-box", the popular opening variations box. */
+                    .popular-variation-box{
+                        display:grid;
+                        grid-template-columns: 0.3fr 4fr 1fr 2fr;
+                        gap:2px;
+                        align-items:center;
+                        justify-content:center;
+                        height:fit-content;
+                        max-height:35vh;
+                        overflow-y: auto;
+                    }
+                    /* The default format setting of elements. */
+                    .frequency-column {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 4px;
+                    }
+                    .frequency-bar {
+                        height: 2px;
+                        width: 100%;
+                        border-radius: 3px;
+                        background-color: var(--color-surface-alt);
+                        overflow: hidden;
+                    }
+                    .frequency-fill {
+                        height: 100%;
+                        background-color: var(--color-accent);
+                    }

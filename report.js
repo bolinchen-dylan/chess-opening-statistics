@@ -1,6 +1,7 @@
 import { Chess } from "https://esm.sh/chess.js";
 const game = new Chess();
 
+
 const openingInput = document.querySelector(".opening-search-input");
 const suggestions = document.querySelector(".suggestions");
 const searchKey = document.querySelector(".opening-search-button");
@@ -8,14 +9,22 @@ const openingHeader = document.querySelector(".curr-opening-title");
 const reportBoard = document.querySelector("chess-board");
 const openingDescription = document.querySelector(".opening-description");
 const titleMain = document.querySelector(".title-main");
-const performanceBox = document.querySelector(".performance-box");
-const frequencyBox = document.querySelector(".frequency-box");
+const frequencyText = document.querySelector(".frequency-text");
 const popularVariationBox = document.querySelector(".popular-variation-box");
 const eloSelector = document.querySelector(".elo-selector");
 const speedSelector = document.querySelector(".speed-selector");
+const performanceBoxTotalGames = document.querySelector(".total-games");
+const resultBarContainer = document.querySelector(".result-bar");
+
 
 const response = await fetch("data/openings.json");
 const openings = await response.json();
+
+
+const formatter = new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 2
+});
 
 // Init
 const params = new URLSearchParams(window.location.search);
@@ -227,24 +236,25 @@ function showPerformance(positionFullData){
     const drawRate = (positionFullData.draws * 100 / totalGames).toFixed(1);
     const blackWinRate = (positionFullData.black * 100 / totalGames).toFixed(1);
 
-    const newDiv = document.createElement("div");
-    newDiv.textContent = "Total: " + totalGames + "---" + 
-        whiteWinRate + "%/" + drawRate + "%/" + blackWinRate + "%";
+    const resultBar = createResultBar(whiteWinRate, drawRate, blackWinRate);
 
-    performanceBox.replaceChildren();
-    performanceBox.appendChild(newDiv);
+    performanceBoxTotalGames.replaceChildren();
+    performanceBoxTotalGames.textContent = totalGames;
+    resultBarContainer.replaceChildren(resultBar);
 }
 
 function showFrequency(positionFullData, initialPositionData){
     const totalGamesInitPos = initialPositionData.white + initialPositionData.draws + initialPositionData.black;
     const totalGamesCurrPos = positionFullData.white + positionFullData.draws + positionFullData.black;
+    const ratio = (totalGamesCurrPos * 100 / totalGamesInitPos).toFixed(1);
 
-    const newDiv = document.createElement("div");
-    newDiv.textContent = (totalGamesCurrPos * 100 / totalGamesInitPos).toFixed(1) + 
-        "%(" + toShorterNum(totalGamesCurrPos) + "/" + toShorterNum(totalGamesInitPos) + ")";
+    const dashedArc = document.getElementById("dashed-arc");
+    const diagramPercentage = document.getElementById("diagram-text");
+    dashedArc.setAttribute("stroke-dasharray", (ratio + " 100"));
+    diagramPercentage.textContent = ratio + "%";
 
-    frequencyBox.replaceChildren();
-    frequencyBox.appendChild(newDiv);
+    frequencyText.textContent = formatter.format(totalGamesCurrPos) + 
+        "/" + formatter.format(totalGamesInitPos);
 }
 
 function showPopularVariations(positionFullData){
@@ -260,10 +270,15 @@ function showPopularVariations(positionFullData){
     popularVariationBox.replaceChildren();
     for(let i = 0; i < size; i++){
         if(names[i] !== undefined){
-            const newDiv = document.createElement("div");
-            newDiv.textContent = index + ". " + names[i] + 
-                "--after: " + moves[i] + "--Freq: " + nextMoveFreq[i] + "%"; 
-            popularVariationBox.appendChild(newDiv);
+            const indexDiv = document.createElement("div");
+            indexDiv.textContent = i + 1;
+            const variationDiv = document.createElement("div");
+            variationDiv.textContent = names[i];
+            const moveDiv = document.createElement("div");
+            moveDiv.textContent = moves[i];
+            const freqFlex = createFrequencyFlex(nextMoveFreq[i]);
+
+            popularVariationBox.append(indexDiv, variationDiv, moveDiv, freqFlex);
             index++;
         }
     }
@@ -274,14 +289,66 @@ function showPopularVariations(positionFullData){
     }
 }
 
-function toShorterNum(num){
-    if(num >= 1000000000){
-        return (num / 1000000000).toFixed(2) + "B";
-    }else if(num >= 1000000){
-        return (num / 1000000).toFixed(2) + "M";
-    }else if(num >= 1000){
-        return (num / 1000).toFixed(2) + "K";
-    }else{
-        return num;
-    }
+function createResultBar(whiteRate, drawRate, blackRate){
+    const resultBar = document.createElement("div");
+    resultBar.classList.add("result-bar");
+            
+    const whiteWin = createResultBarSegment("white-win", whiteRate);
+    const draw = createResultBarSegment("draw", drawRate);
+    const blackWin = createResultBarSegment("black-win", blackRate);
+
+    resultBar.append(whiteWin, draw, blackWin);
+
+    whiteWin.style.flexGrow = whiteWin;
+    draw.style.flexGrow = draw;
+    blackWin.style.flexGrow = blackWin;
+
+    return resultBar;
+}
+
+function createResultBarSegment(className, winrate){
+    const newDiv = document.createElement("div");
+    newDiv.classList.add(className);
+    newDiv.classList.add("result-segment");
+    newDiv.style.width = `${winrate}%`;
+    newDiv.textContent = winrate + "%";
+
+    return newDiv;
+}
+
+function createFrequencyFlex(freq){
+    const flexDiv = document.createElement("div");
+    flexDiv.classList.add("frequency-column");
+
+    const freqText = document.createElement("div");
+    freqText.textContent = freq + "%";
+
+    const freqBar = createFrequencyBar(freq);
+
+    flexDiv.appendChild(freqText);
+    flexDiv.appendChild(freqBar);
+
+    return flexDiv;
+}
+
+function createFrequencyBar(freq){
+    const freqBar = document.createElement("div");
+    freqBar.classList.add("frequency-bar");
+            
+    const frequencySegment = createFrequencyBarSegment("frequency-fill", freq);
+
+    freqBar.append(frequencySegment);
+
+    frequencySegment.style.flexGrow = frequencySegment;
+
+    return freqBar;
+}
+
+function createFrequencyBarSegment(className, winrate){
+    const newDiv = document.createElement("div");
+    newDiv.classList.add(className);
+    newDiv.classList.add("result-segment");
+    newDiv.style.width = `${winrate}%`;
+
+    return newDiv;
 }

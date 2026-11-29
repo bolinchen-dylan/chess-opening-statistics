@@ -10,7 +10,8 @@ const nextMove = document.querySelector(".forward-move");
 const openingInput = document.querySelector(".opening-search-input");
 const suggestions = document.querySelector(".suggestions");
 const searchKey = document.querySelector(".opening-search-button");
-const openingInfoBox = document.querySelector(".opening-info-box");
+const openingInfoBox = document.querySelector(".curr-opening");
+const openingEcoAndMoves = document.querySelector(".eco-and-moves");
 const popularOpeningBox = document.querySelector(".popular-linked-opening-box");
 const possibleMoveBox = document.querySelector(".possible-move-box");
 const titleMain = document.querySelector(".title-main");
@@ -19,6 +20,12 @@ const titleMain = document.querySelector(".title-main");
 const response = await fetch("data/openings.json");
 const openings = await response.json();
 checkAndShowOpeningFullData(fromSANtoUCI());
+
+
+const formatter = new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 2
+});
 
 
 // When clicked title, redir to the main page initial position.
@@ -220,18 +227,19 @@ async function checkAndShowOpeningFullData(stringUCI){
 function showOpeningData(positionFullData){
     console.log(positionFullData);
     if(!positionFullData.opening){
-        openingInfoBox.textContent = "Curr Opening: Initial Position!!!";
+        openingEcoAndMoves.replaceChildren();
+        openingInfoBox.textContent = "Initial Position";
     }else{
         const openingData = positionFullData.opening;
         console.log("Curr Opening: " + openingData.eco + " " + openingData.name);
-        openingInfoBox.textContent = "Curr Opening: " + openingData.eco + " " + openingData.name;
+        console.log(openingData);
+        openingInfoBox.textContent = openingData.name;
+        const pgn = openings.find(opening => opening.name === openingData.name).pgn;
+        openingEcoAndMoves.textContent = openingData.eco + "·" + pgn;
     }
 }
 
 function showPopularPossibleOpening(positionFullData){
-    if(positionFullData === "initialPosition"){
-        popularOpeningBox.textContent = "Play a move to see possible openings!!!";
-    }else{
         const names = positionFullData.moves.map(move => move.opening?.name);
         const moves = positionFullData.moves.map(move => move.san);
         console.log(names);
@@ -240,17 +248,23 @@ function showPopularPossibleOpening(positionFullData){
         let index = 1;
         
         popularOpeningBox.replaceChildren();
-        for(let i = 0; i < size; i++){
-            if(names[i] !== undefined){
-                const newDiv = document.createElement("div");
-                newDiv.textContent = index + ". " + names[i] + "--after: " + moves[i]; 
-                popularOpeningBox.appendChild(newDiv);
-                index++;
-            }
+    for(let i = 0; i < size; i++){
+        if(names[i] !== undefined){
+            const indexDiv = document.createElement("div");
+            indexDiv.textContent = index + ". ";
+            const nameDiv = document.createElement("div");
+            nameDiv.textContent = names[i];
+            const moveDiv = document.createElement("div");
+            moveDiv.textContent = "After: " + moves[i];
+            moveDiv.classList.add("suggestion-style");
+            popularOpeningBox.appendChild(indexDiv);
+            popularOpeningBox.appendChild(nameDiv);
+            popularOpeningBox.appendChild(moveDiv);
+            index++;
         }
         if(index === 1){
             const newDiv = document.createElement("div");
-            newDiv.textContent = "No transposition next move!!!";
+            newDiv.textContent = "No transposition next move";
             popularOpeningBox.appendChild(newDiv);
         }
     }
@@ -272,10 +286,42 @@ function showPossibleNextMoves(positionFullData){
         possibleMoveBox.appendChild(newDiv);
     }else{
         for(let i = 0; i < size; i++){
-        const newDiv = document.createElement("div");
-        newDiv.textContent = (i + 1) + ". " + moves[i] + " (" + totalGames[i] + " games) " + 
-            whiteRates[i] + "% " + drawRates[i] + "% " + blackRates[i] + "%";
-        possibleMoveBox.appendChild(newDiv);
+            const indexAndMoveDiv = document.createElement("div");
+            indexAndMoveDiv.textContent = (i + 1) + ". " + moves[i];
+
+            const gameDiv = document.createElement("div");
+            gameDiv.textContent = formatter.format(totalGames[i]);
+
+            const resultBar = createResultBar(whiteRates[i], drawRates[i], blackRates[i]);
+
+            possibleMoveBox.append(indexAndMoveDiv, gameDiv, resultBar);
         }
     }
+}
+
+function createResultBar(whiteRate, drawRate, blackRate){
+    const resultBar = document.createElement("div");
+    resultBar.classList.add("result-bar");
+            
+    const whiteWin = createResultBarSegment("white-win", whiteRate);
+    const draw = createResultBarSegment("draw", drawRate);
+    const blackWin = createResultBarSegment("black-win", blackRate);
+
+    resultBar.append(whiteWin, draw, blackWin);
+
+    whiteWin.style.flexGrow = whiteWin;
+    draw.style.flexGrow = draw;
+    blackWin.style.flexGrow = blackWin;
+
+    return resultBar;
+}
+
+function createResultBarSegment(className, winrate){
+    const newDiv = document.createElement("div");
+    newDiv.classList.add(className);
+    newDiv.classList.add("result-segment");
+    newDiv.style.width = `${winrate}%`;
+    newDiv.textContent = winrate + "%";
+
+    return newDiv;
 }

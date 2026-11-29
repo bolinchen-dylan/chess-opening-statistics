@@ -5,11 +5,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Chess Opening Statistics</title>
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="theme.css">
         <script type="module" src="script.js?v=3" defer></script>
         <script
             type="module"
             src="https://unpkg.com/chessboard-element?module">
         </script>
+        <script src="https://unpkg.com/lucide@0.456.0"></script>
     </head>
 
     <body>
@@ -17,19 +19,27 @@
             <header>
                 <div class="title-and-navbar">
                     <h1 class="title-main">Chess Opening Statistics</h1>
-
                     <nav>
-                        <a class="nav-link" href="https://github.com/bolinchen-dylan/chess-opening-statistics">Github Link</a>
+                        <a class="nav-link" href="https://github.com/bolinchen-dylan/chess-opening-statistics">
+                            <i data-lucide="github"></i>
+                            Github
+                        </a>
                     </nav>
                 </div>
 
                 <div class="search-div">
-                    <input class="opening-search-input">
-                    <button class="opening-search-button">Search</button>
-                    <div class="suggestions">
+                    <input class="opening-search-input" placeholder="Search openings...">
+                    <button class="opening-search-button">
+                        <i data-lucide="search"></i>
+                    </button>
+                    <div class="suggestions suggestion-style">
                     </div>
                 </div>
             </header>
+
+            <script>
+                lucide.createIcons();
+            </script>
 
             <div class="display-main">
                 <div class="chess-board-main">
@@ -37,20 +47,24 @@
                 </div>
                 <div class="side-box">
                     <div class="move-container">
-                        <div class="move-box"></div>
+                        <div class="move-box move-box-style"></div>
                         <div class="move-function-box">
-                            <button class="backward-move">Back</button>
-                            <button class="forward-move">Next</button>
+                            <button class="backward-move move-function-style"><</button>
+                            <button class="forward-move move-function-style">></button>
                         </div>
                     </div>
                     <div class="info-area">
-                        <div class="opening-info-box"></div>
-                        <div class="popular-opening-panel">
+                        <div class="opening-info-box info-box-style">
+                            <div class="subtitle-text">CURRENT OPENING</div>
+                            <div class="curr-opening"></div>
+                            <div class="eco-and-moves"></div>
+                        </div>
+                        <div class="popular-opening-panel info-box-style">
                             <div class="popular-opening-title">Popular Opening Transpositions</div>
                             <div class="popular-linked-opening-box"></div>
                         </div>
-                        <div class="possible-move-panel">
-                            <div class="possible-next-move-title">Possible Next Moves</div>
+                        <div class="possible-move-panel info-box-style">
+                            <div class="possible-next-move-title">Moves Games Results · W / D / L</div>
                             <div class="possible-move-box"></div>
                         </div>
                     </div>
